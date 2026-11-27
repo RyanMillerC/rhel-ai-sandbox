@@ -1,0 +1,37 @@
+# rhel-ai-sandbox
+
+Builds a single RHEL VM for running Claude Code sessions outside your
+laptop. Everything is rebuildable from code: this repo bootstraps the VM
+(Hyper-V, OS, Node.js, Claude Code CLI).
+
+## Prerequisites
+
+- Ansible core 2.21+ with the `community.general` and `ansible.posix`
+  collections
+- An Ansible Vault password at `~/.ai-sandbox-vault-pass` (or pass
+  `VAULT_PASS_FILE=<path>` to `make`), protecting
+  `inventory/group_vars/ai_sandbox/vault.yml` (holds `rhsm_username` and
+  `rhsm_password`)
+- SSH access to `beef.taco.moe`, the Hyper-V host (VM lifecycle only)
+
+## Usage
+
+```
+make help            # show all targets
+make sandbox-create  # create and boot the ai-sandbox VM, wait for SSH
+make configure       # Host Prep + Claude Code setup, idempotent
+```
+
+`sandbox-create` is **not** idempotent - it errors if the VM already exists
+(run `make sandbox-delete` first for a clean rebuild). `configure` **is**
+idempotent - safe to rerun against a live VM.
+
+## Layout
+
+- `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the
+  VM
+- `kickstart/` - static RHEL kickstart file, delivered via OEMDRV
+- `inventory/` - Ansible inventory, group/host vars, and the encrypted
+  vault
+- `roles/`, `playbooks/` - Ansible: Host Prep, Claude Code setup
+- `Makefile` - the only interface meant for day-to-day use; wraps the above

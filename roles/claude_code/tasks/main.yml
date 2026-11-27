@@ -1,0 +1,35 @@
+# Gets the node from "Host Prep done" to "Claude Code ready to run" for
+# bootstrap_user: Node.js + npm, git, the Claude Code CLI itself, and a
+# workspace dir to start sessions in.
+
+- name: Install Node.js and git
+  ansible.builtin.dnf:
+    name:
+      - nodejs
+      - git
+    state: present
+
+- name: Install Claude Code CLI globally via npm
+  community.general.npm:
+    name: "{{ claude_code_npm_package }}"
+    global: true
+    state: present
+
+- name: Create workspace directory for bootstrap_user
+  ansible.builtin.file:
+    path: "/home/{{ bootstrap_user }}/workspace"
+    state: directory
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0755"
+
+- name: Seed CLAUDE.md in the workspace
+  # force: false - only writes it the first time. Once it exists, this is
+  # Ryan's file to edit; reruns of `make configure` must never stomp on it.
+  ansible.builtin.template:
+    src: CLAUDE.md.j2
+    dest: "/home/{{ bootstrap_user }}/workspace/CLAUDE.md"
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0644"
+    force: false

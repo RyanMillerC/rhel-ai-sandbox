@@ -1,0 +1,5 @@
+# Full OS + Claude Code setup, idempotent. Assumes the node already answers
+# SSH - run `make sandbox-wait` first after a rebuild.
+
+- import_playbook: host_prep.yml
+- import_playbook: claude_code.yml

@@ -1,0 +1,8 @@
+# Host Prep (RHEL) - gets the node from "kickstart's done, Ansible can reach
+# it" to "ready for Claude Code".
+
+- name: Prepare the RHEL host
+  hosts: ai_sandbox
+  become: true
+  roles:
+    - host_prep

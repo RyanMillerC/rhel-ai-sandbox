@@ -1,0 +1,7 @@
+# Installs Node.js, git, and the Claude Code CLI, and seeds a workspace dir.
+
+- name: Set up Claude Code
+  hosts: ai_sandbox
+  become: true
+  roles:
+    - claude_code

@@ -1,0 +1,29 @@
+# Host Prep (RHEL) - gets the node from "Ansible can reach it" (kickstart's
+# job) to "ready for Claude Code". Order matters: subscription must land
+# before any dnf install.
+
+- name: Register with Red Hat Subscription Management
+  # No auto_attach: RHEL 10 is Simple Content Access only - subscription-manager
+  # has no "attach" subcommand anymore, registration alone grants repo access.
+  community.general.redhat_subscription:
+    state: present
+    username: "{{ rhsm_username }}"
+    password: "{{ rhsm_password }}"
+
+- name: Install chrony
+  ansible.builtin.dnf:
+    name: chrony
+    state: present
+
+- name: Enable and start chronyd
+  # Time Synchronization integration service is disabled on this VM (see
+  # hyperv/Create-AiSandboxVM.ps1) so chrony owns time instead.
+  ansible.builtin.systemd_service:
+    name: chronyd
+    enabled: true
+    state: started
+
+- name: Assert SELinux is enforcing
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
