@@ -1,13 +1,15 @@
 # Gets the node from "Host Prep done" to "Claude Code ready to run" for
 # bootstrap_user: Node.js + npm, git, tmux, the Claude Code CLI itself, a
-# workspace dir to start sessions in, and a helper script for Remote Control.
+# workspace dir to start sessions in, the private claude-config repo, and a
+# helper script for Remote Control.
 
-- name: Install Node.js, git, and tmux
+- name: Install Node.js, git, tmux, and jq
   ansible.builtin.dnf:
     name:
       - nodejs
       - git
       - tmux
+      - jq
     state: present
 
 - name: Install Claude Code CLI globally via npm
@@ -24,16 +26,34 @@
     group: "{{ bootstrap_user }}"
     mode: "0755"
 
-- name: Seed CLAUDE.md in the workspace
-  # force: false - only writes it the first time. Once it exists, this is
-  # Ryan's file to edit; reruns of `make configure` must never stomp on it.
-  ansible.builtin.template:
-    src: CLAUDE.md.j2
-    dest: "/home/{{ bootstrap_user }}/workspace/CLAUDE.md"
-    owner: "{{ bootstrap_user }}"
-    group: "{{ bootstrap_user }}"
-    mode: "0644"
-    force: false
+- name: Trust GitHub's SSH host key
+  # Published at https://api.github.com/meta - pinned so the clone below
+  # never trusts whatever key it happens to see first.
+  become: false
+  ansible.builtin.known_hosts:
+    name: github.com
+    key: "github.com {{ github_ssh_host_key }}"
+
+- name: Clone claude-config
+  # Private repo holding CLAUDE.md, skills, and memory. A fresh VM has no
+  # GitHub key, so this borrows the one in the SSH agent on the machine
+  # running Ansible, for this task only. Connection sharing is off so an
+  # earlier connection without forwarding isn't reused. update: false so
+  # reruns never touch local work.
+  become: false
+  vars:
+    ansible_ssh_args: "-o ForwardAgent=yes -o ControlMaster=no -o ControlPath=none"
+  ansible.builtin.git:
+    repo: "{{ claude_config_repo }}"
+    dest: "/home/{{ bootstrap_user }}/workspace/claude-config"
+    version: main
+    update: false
+
+- name: Link claude-config into Claude Code
+  # setup.sh is safe to rerun: it refreshes symlinks and settings.
+  become: false
+  ansible.builtin.command: "/home/{{ bootstrap_user }}/workspace/claude-config/setup.sh"
+  changed_when: false
 
 - name: Create bin directory for bootstrap_user
   ansible.builtin.file:

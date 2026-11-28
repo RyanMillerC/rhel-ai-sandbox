@@ -14,3 +14,7 @@ rhsm_password: REPLACED_BY_ANSIBLE_VAULT
 
 # Unpinned - always installs the latest published release.
 claude_code_npm_package: "@anthropic-ai/claude-code"
+
+# Private repo with CLAUDE.md, skills, and memory.
+claude_config_repo: "git@github.com:RyanMillerC/claude-config.git"
+github_ssh_host_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"

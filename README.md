@@ -13,6 +13,8 @@ laptop. Everything is rebuildable from code: this repo bootstraps the VM
   `inventory/group_vars/ai_sandbox/vault.yml` (holds `rhsm_username` and
   `rhsm_password`)
 - SSH access to `beef.taco.moe`, the Hyper-V host (VM lifecycle only)
+- An SSH agent holding a key that can read the private `claude-config` repo
+  (`ssh-add -l` to check). The agent is forwarded to the VM only while cloning
 
 ## Usage
 
@@ -31,6 +33,15 @@ from claude.ai/code or the mobile app), SSH to the VM and run
 `~/bin/claude-rc.sh`. It starts `claude remote-control` inside a tmux
 session in `~/workspace`, so it keeps running after you disconnect. Running
 it again reattaches to the existing session instead of starting a new one.
+
+## Claude config
+
+`CLAUDE.md`, skills, and memory live in the private `claude-config` repo.
+`make configure` clones it to `~/workspace/claude-config` and runs its
+`setup.sh`. The clone is never updated by reruns.
+
+To push changes from a rebuilt VM, generate a new SSH key on it, add the
+public key to GitHub, and remove the old VM's key.
 
 ## Layout
 
