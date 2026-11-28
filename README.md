@@ -26,6 +26,12 @@ make configure       # Host Prep + Claude Code setup, idempotent
 (run `make sandbox-delete` first for a clean rebuild). `configure` **is**
 idempotent - safe to rerun against a live VM.
 
+To use Claude Code's Remote Control feature (steer the sandbox's session
+from claude.ai/code or the mobile app), SSH to the VM and run
+`~/bin/claude-rc.sh`. It starts `claude remote-control` inside a tmux
+session in `~/workspace`, so it keeps running after you disconnect. Running
+it again reattaches to the existing session instead of starting a new one.
+
 ## Layout
 
 - `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the

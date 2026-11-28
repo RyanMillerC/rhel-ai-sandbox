@@ -1,12 +1,13 @@
 # Gets the node from "Host Prep done" to "Claude Code ready to run" for
-# bootstrap_user: Node.js + npm, git, the Claude Code CLI itself, and a
-# workspace dir to start sessions in.
+# bootstrap_user: Node.js + npm, git, tmux, the Claude Code CLI itself, a
+# workspace dir to start sessions in, and a helper script for Remote Control.
 
-- name: Install Node.js and git
+- name: Install Node.js, git, and tmux
   ansible.builtin.dnf:
     name:
       - nodejs
       - git
+      - tmux
     state: present
 
 - name: Install Claude Code CLI globally via npm
@@ -33,3 +34,23 @@
     group: "{{ bootstrap_user }}"
     mode: "0644"
     force: false
+
+- name: Create bin directory for bootstrap_user
+  ansible.builtin.file:
+    path: "/home/{{ bootstrap_user }}/bin"
+    state: directory
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0755"
+
+- name: Install claude-rc helper script
+  # Idempotent wrapper: creates (or reattaches to) a tmux session running
+  # `claude remote-control` in the workspace, so Remote Control survives
+  # SSH disconnects. Always overwritten on rerun - this is infra, not a
+  # file meant for hand edits.
+  ansible.builtin.template:
+    src: claude-rc.sh.j2
+    dest: "/home/{{ bootstrap_user }}/bin/claude-rc.sh"
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0755"

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Keeps Claude Code's Remote Control reachable across SSH disconnects by
+# running `claude remote-control` inside tmux. Idempotent: reattaches to
+# the session if it's already running instead of starting a second one.
+set -euo pipefail
+
+SESSION="claude-rc"
+WORKSPACE="/home/{{ bootstrap_user }}/workspace"
+
+if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+  tmux new-session -d -s "$SESSION" -c "$WORKSPACE" "claude remote-control"
+fi
+
+exec tmux attach -t "$SESSION"

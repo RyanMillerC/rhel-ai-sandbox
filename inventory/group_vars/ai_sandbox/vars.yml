@@ -1,6 +1,5 @@
 bootstrap_user: ryan
 ansible_user: "{{ bootstrap_user }}"
-ansible_host: "192.168.0.94"
 
 # The sandbox node gets rebuilt from scratch on every sandbox-create, with a
 # fresh host key each time. Host key checking is only useful for hardware
