@@ -1,0 +1,55 @@
+# NVIDIA SkillSpector, installed for bootstrap_user in its own virtualenvs so
+# it stays apart from system Python.
+
+- name: Find the newest SkillSpector release
+  # Release tags only (vX.Y.Z), newest first.
+  ansible.builtin.command:
+    argv: [git, ls-remote, --tags, --refs, "--sort=-v:refname", "{{ skillspector_repo }}"]
+  register: skillspector_tags
+  changed_when: false
+  check_mode: false
+
+- name: Fetch SkillSpector source
+  ansible.builtin.git:
+    repo: "{{ skillspector_repo }}"
+    dest: "{{ skillspector_dir }}/src"
+    version: >-
+      {{ skillspector_tags.stdout_lines
+         | map('regex_replace', '^.*refs/tags/', '')
+         | select('match', 'v[0-9]+[.][0-9]+[.][0-9]+$')
+         | first }}
+
+- name: Install uv in its own virtualenv
+  ansible.builtin.pip:
+    name: uv
+    state: latest
+    virtualenv: "{{ skillspector_dir }}/uv"
+    virtualenv_command: /usr/bin/python3 -m venv
+
+- name: Install SkillSpector from its lockfile
+  ansible.builtin.command:
+    argv:
+      - "{{ skillspector_dir }}/uv/bin/uv"
+      - sync
+      - --frozen
+      - --no-dev
+      - --no-editable
+      - --python
+      - /usr/bin/python3
+    chdir: "{{ skillspector_dir }}/src"
+  environment:
+    UV_PROJECT_ENVIRONMENT: "{{ skillspector_dir }}/venv"
+  register: skillspector_sync
+  changed_when: "' + ' in skillspector_sync.stderr"
+
+- name: Create local bin directory
+  ansible.builtin.file:
+    path: "{{ skillspector_bin_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Link skillspector onto PATH
+  ansible.builtin.file:
+    src: "{{ skillspector_dir }}/venv/bin/skillspector"
+    dest: "{{ skillspector_bin_dir }}/skillspector"
+    state: link

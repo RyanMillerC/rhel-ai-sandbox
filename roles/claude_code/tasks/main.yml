@@ -1,7 +1,7 @@
 # Gets the node from "Host Prep done" to "Claude Code ready to run" for
 # bootstrap_user: Node.js + npm, git, tmux, the Claude Code CLI itself, a
-# workspace dir to start sessions in, the private claude-config repo, and a
-# helper script for Remote Control.
+# workspace dir to start sessions in, the private claude-config repo,
+# SkillSpector, and a helper script for Remote Control.
 
 - name: Install Node.js, git, tmux, and jq
   ansible.builtin.dnf:
@@ -54,6 +54,10 @@
   become: false
   ansible.builtin.command: "/home/{{ bootstrap_user }}/workspace/claude-config/setup.sh"
   changed_when: false
+
+- name: Install SkillSpector
+  become: false
+  ansible.builtin.import_tasks: skillspector.yml
 
 - name: Create bin directory for bootstrap_user
   ansible.builtin.file:

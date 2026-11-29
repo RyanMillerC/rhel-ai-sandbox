@@ -43,6 +43,12 @@ it again reattaches to the existing session instead of starting a new one.
 To push changes from a rebuilt VM, generate a new SSH key on it, add the
 public key to GitHub, and remove the old VM's key.
 
+## SkillSpector
+
+`make configure` also installs NVIDIA's SkillSpector, which the
+`skill-inspector` skill uses to scan third-party skills. Each run installs the
+newest release, so rerunning it also upgrades.
+
 ## Layout
 
 - `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the

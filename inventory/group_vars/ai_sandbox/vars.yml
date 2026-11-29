@@ -18,3 +18,10 @@ claude_code_npm_package: "@anthropic-ai/claude-code"
 # Private repo with CLAUDE.md, skills, and memory.
 claude_config_repo: "git@github.com:RyanMillerC/claude-config.git"
 github_ssh_host_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
+
+# Skill security scanner used by the skill-inspector skill in claude-config.
+# Unpinned - always installs the newest release tag. Python dependencies come
+# from that release's uv.lock.
+skillspector_repo: "https://github.com/NVIDIA/SkillSpector.git"
+skillspector_dir: "/home/{{ bootstrap_user }}/.local/share/skillspector"
+skillspector_bin_dir: "/home/{{ bootstrap_user }}/.local/bin"
