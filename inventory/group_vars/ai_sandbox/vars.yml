@@ -25,3 +25,9 @@ github_ssh_host_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKL
 skillspector_repo: "https://github.com/NVIDIA/SkillSpector.git"
 skillspector_dir: "/home/{{ bootstrap_user }}/.local/share/skillspector"
 skillspector_bin_dir: "/home/{{ bootstrap_user }}/.local/bin"
+
+# Ponytail Claude Code plugin, pinned to a reviewed commit (v5.3.3). Review the
+# new code before changing the commit: its hooks run on every session.
+ponytail_repo: "https://github.com/DietrichGebert/ponytail.git"
+ponytail_commit: "7801d061243d7b753bad0e0b3c057cd250b11755"
+claude_dir: "/home/{{ bootstrap_user }}/.claude"

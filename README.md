@@ -49,6 +49,12 @@ public key to GitHub, and remove the old VM's key.
 `skill-inspector` skill uses to scan third-party skills. Each run installs the
 newest release, so rerunning it also upgrades.
 
+## Ponytail
+
+`make configure` installs the Ponytail Claude Code plugin at the commit in
+`ponytail_commit`, with auto-update and its task ledger off. To upgrade, review
+the new code, change the commit, and rerun.
+
 ## Layout
 
 - `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the
