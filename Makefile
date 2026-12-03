@@ -21,6 +21,7 @@ help:
 	@echo "make sandbox-delete   - Tear down the ai-sandbox VM and its VHDs"
 	@echo "make sandbox-wait     - Block until the ai-sandbox node answers SSH"
 	@echo "make configure        - Host Prep + Claude Code setup on the ai-sandbox node (idempotent)"
+	@echo "make vault-edit       - Edit the encrypted Ansible Vault file"
 	@echo
 	@echo "========================================================================================="
 
@@ -54,3 +55,8 @@ sandbox-wait:
 .PHONY: configure
 configure: sandbox-wait
 	ansible-playbook playbooks/configure.yml --vault-password-file ${VAULT_PASS_FILE} -e @${VAULT_FILE}
+
+# Decrypt the Ansible Vault file into $EDITOR and re-encrypt it on save
+.PHONY: vault-edit
+vault-edit:
+	ansible-vault edit ${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}

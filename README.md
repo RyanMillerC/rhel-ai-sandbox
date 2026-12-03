@@ -22,6 +22,7 @@ laptop. Everything is rebuildable from code: this repo bootstraps the VM
 make help            # show all targets
 make sandbox-create  # create and boot the ai-sandbox VM, wait for SSH
 make configure       # Host Prep + Claude Code setup, idempotent
+make vault-edit      # edit the Ansible Vault file
 ```
 
 `sandbox-create` is **not** idempotent - it errors if the VM already exists
