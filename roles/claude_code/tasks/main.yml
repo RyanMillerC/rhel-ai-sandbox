@@ -26,6 +26,16 @@
     group: "{{ bootstrap_user }}"
     mode: "0755"
 
+- name: Set the git identity
+  become: false
+  community.general.git_config:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    scope: global
+  loop:
+    - { name: user.name, value: "{{ git_user_name }}" }
+    - { name: user.email, value: "{{ git_user_email }}" }
+
 - name: Trust GitHub's SSH host key
   # Published at https://api.github.com/meta - pinned so the clone below
   # never trusts whatever key it happens to see first.
