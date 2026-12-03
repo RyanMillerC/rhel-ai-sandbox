@@ -1,4 +1,4 @@
-# rhel-ai-sandbox
+# rhel-claude-sandbox
 
 Builds a single RHEL VM for running Claude Code sessions outside your
 laptop. Everything is rebuildable from code: this repo bootstraps the VM
