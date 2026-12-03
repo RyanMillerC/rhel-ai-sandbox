@@ -6,9 +6,8 @@ ansible_user: "{{ bootstrap_user }}"
 # that keeps the same key for its lifetime, so it's off here.
 ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 
-# Overridden by vault.yml, which carries the same names with no vault_
-# prefix - "vault.yml" sorts after "vars.yml" alphabetically, so Ansible's
-# directory-merge gives it the last word.
+# Overridden by the vault file the Makefile passes with -e (VAULT_FILE), which
+# carries the same names; extra vars take precedence over group_vars.
 rhsm_username: REPLACED_BY_ANSIBLE_VAULT
 rhsm_password: REPLACED_BY_ANSIBLE_VAULT
 

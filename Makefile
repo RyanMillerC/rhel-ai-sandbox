@@ -1,7 +1,8 @@
 HOST := beef.taco.moe
 SSH := ssh -o RemoteCommand=none ${HOST}
 REMOTE_TMP := C:\Users\Ryan\AppData\Local\Temp\ai-sandbox
-VAULT_PASS_FILE := ${HOME}/.ai-sandbox-vault-pass
+VAULT_PASS_FILE := ${HOME}/ansible/rhel-claude-sandbox.pw
+VAULT_FILE := ${HOME}/ansible/rhel-claude-sandbox.yml
 
 .PHONY: help
 help:
@@ -9,6 +10,7 @@ help:
 	@echo
 	@echo "   HOST:            ${HOST}"
 	@echo "   VAULT_PASS_FILE: ${VAULT_PASS_FILE}"
+	@echo "   VAULT_FILE:      ${VAULT_FILE}"
 	@echo
 	@echo "========================================================================================="
 	@echo
@@ -51,4 +53,4 @@ sandbox-wait:
 # against a node fresh out of `sandbox-create` or an already-configured one.
 .PHONY: configure
 configure: sandbox-wait
-	ansible-playbook playbooks/configure.yml --vault-password-file ${VAULT_PASS_FILE}
+	ansible-playbook playbooks/configure.yml --vault-password-file ${VAULT_PASS_FILE} -e @${VAULT_FILE}

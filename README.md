@@ -8,10 +8,10 @@ laptop. Everything is rebuildable from code: this repo bootstraps the VM
 
 - Ansible core 2.21+ with the `community.general` and `ansible.posix`
   collections
-- An Ansible Vault password at `~/.ai-sandbox-vault-pass` (or pass
+- An Ansible Vault password at `~/ansible/rhel-claude-sandbox.pw` (or pass
   `VAULT_PASS_FILE=<path>` to `make`), protecting
-  `inventory/group_vars/ai_sandbox/vault.yml` (holds `rhsm_username` and
-  `rhsm_password`)
+  `~/ansible/rhel-claude-sandbox.yml` (or pass `VAULT_FILE=<path>`),
+  which holds `rhsm_username` and `rhsm_password`
 - SSH access to `beef.taco.moe`, the Hyper-V host (VM lifecycle only)
 - An SSH agent holding a key that can read the private `claude-config` repo
   (`ssh-add -l` to check). The agent is forwarded to the VM only while cloning
